@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Players Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#060709] mx-15 my-20">
+    <header class="flex gap-3 fixed top-0 left-0 right-0 bg-[#060709] border border-[#9C9C9C] py-4 items-center justify-around text-[#9C9C9C].">
+        <h1 class="text-white/90 text-xl font-semibold">My Chess App</h1>
+        <a class="text-white/90 text-xl font-semibold hover:shadow-[0_0_45px_hsl(270.74_91.01%_65.10%/0.50)] transition-all duration-300" href="search.html">Explore Other Players</a>
+    </header>
+    <main class="flex flex-col gap-10">
+        <div class="grid grid-cols-[auto_1fr] rounded-2xl bg-linear-to-br from-purple-500/20 via-white/3 to-blue-500/20  items-center p-8 gap-5 ">
+            <img class="w-30 h-30 rounded-full hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300" id="profilePictureDisplay" src="./Assets/image.png" alt="profile-pic">
+            <div class="flex flex-col gap-6">
+                <div class="flex gap-2 items-center">
+                    <h1 class="text-4xl text-[rgba(255,255,255,0.90)]" id="usernameDisplay">Mussvi313</h1>
+                    <p class="text-2xl" id="countryDisplay">🇵🇰</p>
+                <div class="h-3 w-3 bg-green-500 rounded-full " id="isOnlineIndicatorDisplay"></div>
+                <p class="text-[#9C9C9C]">Online</p>
+                </div>  
+
+                <div class="flex gap-5">
+                <div class="flex items-center gap-1">
+                    <img class="h-4 w-4" src="Assets/joinedDateIcon.svg" alt="">
+                    <p class="text-[#9C9C9C]" id="joinedDateDisplay">Joined October 5, 2026</p>
+                </div>
+                <div class="flex items-center gap-1">
+                    <img class="h-4 w-4 color" src="Assets/lastOnlineIcon.svg" alt="">
+                    <p class="text-[#9C9C9C]" id="isOnlineDisplay">Last Online 1 Hour Ago</p>
+                </div>
+                <div class="flex items-center gap-1">
+                    <img class="h-4 w-4" src="Assets/chess.comLinkIcon.svg" alt="">
+                    <a class="text-[#9C9C9C]" id="chess.comLink" href="https://www.chess.com/member/Mussvi313" target="_blank">Chess.com Profile</a>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-around">
+            <div class="w-45 h-40 rounded-2xl bg-linear-to-br from-purple-500/15 via-white/3 to-blue-500/15 flex flex-col items-center justify-center hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                <img class="w-12 h-12" src="Assets/rapid1.png" alt="rapid">
+                    <p class="text-[#9C9C9C] text-2xl">Rapid</p>
+                    <p class="text-2xl text-white/90" id="rapidRatingDisplay">758</p>
+            </div>
+            <div class="w-45 h-40 rounded-2xl bg-linear-to-br from-purple-500/15 via-white/3 to-blue-500/15 flex flex-col items-center justify-center hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                <img class="w-12 h-12" src="Assets/blitz1.png" alt="blitz">
+                    <p class="text-[#9C9C9C] text-2xl">Blitz</p>
+                    <p class="text-2xl text-white/90" id="rapidRatingDisplay">374</p>
+            </div>
+            <div class="w-45 h-40 rounded-2xl bg-linear-to-br from-purple-500/15 via-white/3 to-blue-500/15 flex flex-col items-center justify-center hover:shadow-[0_0_50px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                <img class="w-12 h-12" src="Assets/bullet1.png" alt="bullet">
+                    <p class="text-[#9C9C9C] text-2xl">Bullet</p>
+                    <p class="text-2xl text-white/90" id="rapidRatingDisplay">279</p>
+            </div>
+        </div>
+        <hr class="text-[#9C9C9C]">
+        <div class="grid grid-cols-2 gap-10">
+            <div class="bg-white/3 h-200 rounded-2xl flex flex-col gap-5 relative " id="gamesDiv">
+                <h1 class="text-3xl text-white/90 text-center mt-3">Recent Games</h1>
+                <div class="flex justify-around w-3/5 self-center">
+                    <button id="allGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30  rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">All</button>
+                    <button id="rapidGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30  rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">Rapid</button>
+                    <button id="blitzGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30 rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">Blitz</button>
+                    <button id="bulletGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30  rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">Bullet</button>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                    <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-red-500/30 h-4 rounded-lg w-6 text-red-500/80 border border-red-500/50 text-[12px] flex items-center justify-center">
+                                L
+                            </div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/blitz1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/bullet1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                                        <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                    <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-red-500/30 h-4 rounded-lg w-6 text-red-500/80 border border-red-500/50 text-[12px] flex items-center justify-center">
+                                L
+                            </div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/blitz1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/bullet1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                                        <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                    <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-red-500/30 h-4 rounded-lg w-6 text-red-500/80 border border-red-500/50 text-[12px] flex items-center justify-center">
+                                L
+                            </div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/blitz1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/bullet1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                                        <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                    <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-red-500/30 h-4 rounded-lg w-6 text-red-500/80 border border-red-500/50 text-[12px] flex items-center justify-center">
+                                L
+                            </div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/blitz1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/bullet1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                                        <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                    <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-red-500/30 h-4 rounded-lg w-6 text-red-500/80 border border-red-500/50 text-[12px] flex items-center justify-center">
+                                L
+                            </div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/blitz1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/bullet1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                                        <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                    <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-red-500/30 h-4 rounded-lg w-6 text-red-500/80 border border-red-500/50 text-[12px] flex items-center justify-center">
+                                L
+                            </div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/blitz1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/bullet1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+                                        <div class="flex justify-between items-center mx-5">
+                        <div class="flex gap-3 items-center justify-center">
+                            <div class="bg-green-500/30 h-4 rounded-lg w-6 text-green-500/80 border border-green-500/50 text-[12px] flex items-center justify-center">W</div>
+                            <a class="flex gap-1" href="">
+                                <p class="text-white/90 text-sm">vs Mhr1939</p>
+                                <p class="text-[#9C9C9C] font-light text-sm">(289)</p>
+                            </a>
+                            
+                        </div>
+                        <div class="flex gap-1.5">
+                            <img class="w-5 h-5" src="Assets/rapid1.png" alt="rapid">
+                            <p class="text-[#9C9C9C] font-light  text-sm">10 Min</p>
+                            <p class="text-[#9C9C9C] font-light  text-sm">Nov 2, 2026</p>
+                        </div>
+                    </div>
+
+                    
+                </div>
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2" id="pagination">
+                    <button id="prevPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6 text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300"><</button>
+                    <button id="firstPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">1</button>
+                    <button id="secondPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">2</button>
+                    <button id="thirdPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">3</button>
+                    <button id="nextPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">></button>
+                </div>
+            </div>
+            <div class="flex flex-col gap-5" id="analisisDiv">
+                <div id="ratingProgressionDiv" class="flex flex-col gap-5">
+                    <div class="w-full h-40 bg-white/3 flex flex-col justify-center rounded-2xl">
+                        <div class="flex gap-1 mt-3 ml-3 items-center   ">
+                            <img class="w-6 h-6" src="Assets/rapid1.png" alt="">
+                            <h1 class="text-2xl text-[#9C9C9C] bg-clip-text">Rapid</h1>
+                        </div>
+                        <canvas class="h-30 w-full"></canvas>
+                    </div>
+                    <div class="w-full h-40 bg-white/3 flex flex-col justify-center rounded-2xl">
+                        <div class="flex gap-1 mt-3 ml-3 items-center">
+                            <img class="w-6 h-6" src="Assets/blitz1.png" alt="">
+                            <h1 class="text-2xl text-[#9C9C9C]">Blitz</h1>
+                        </div>
+                        <canvas class="h-30 w-full"></canvas>
+                    </div>
+                </div>
+                <div id="winRateDiv" class="flex gap-3">
+                    <div class="flex-1 min-w-0 h-60 bg-white/3 rounded-2xl flex-col overflow-clip">
+                        <h1 class="text-white/90 text-center mt-2 text-lg">Overall</h1>
+                        <canvas></canvas>
+                        <div class="flex items-center justify-between mx-3">
+                            <div class="flex gap-2 items-center">
+                                <div class="h-3 w-3 rounded-full bg-green-400"></div>
+                                <p class="text-white/80 text-xs">Wins</p>   
+                            </div>
+                            <p class="text-white/80 text-xs">60%</p>
+                        </div>
+                        <div class="flex items-center justify-between mx-3">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-red-400"></div>
+                                    <p class="text-white/80 text-xs">Losses</p>   
+                                </div>
+                                <p class="text-white/80 text-xs">35%</p>
+                        </div>
+                        <div class="flex items-center justify-between mx-3">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-gray-400"></div>
+                                    <p class="text-white/80 text-xs">Draws</p>   
+                                </div>
+                                <p class="text-white/80 text-xs">5%</p>
+                        </div>
+                    </div>
+                    <div class="flex-1 h-60  min-w-0 bg-white/3 rounded-2xl flex-col overflow-clip">
+                        <h1 class="text-white/90 text-center mt-2  text-lg">White</h1>
+                        <canvas></canvas>
+                        <div class="flex items-center justify-between mx-3">
+                            <div class="flex gap-2 items-center">
+                                <div class="h-3 w-3 rounded-full bg-green-400"></div>
+                                <p class="text-white/80 text-xs">Wins</p>   
+                            </div>
+                            <p class="text-white/80 text-xs">60%</p>
+                        </div>
+                        <div class="flex items-center justify-between mx-3">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-red-400"></div>
+                                    <p class="text-white/80 text-xs">Losses</p>   
+                                </div>
+                                <p class="text-white/80 text-xs">35%</p>
+                        </div>
+                        <div class="flex items-center justify-between mx-3">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-gray-400"></div>
+                                    <p class="text-white/80 text-xs">Draws</p>   
+                                </div>
+                                <p class="text-white/80 text-xs">5%</p>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 h-60 bg-white/3 rounded-2xl flex-col overflow-clip">
+                        <h1 class="text-white/90 text-center mt-2 text-lg">Black</h1>
+                        <canvas></canvas>
+                        <div class="flex items-center justify-between mx-3">
+                            <div class="flex gap-2 items-center">
+                                <div class="h-3 w-3 rounded-full bg-green-400"></div>
+                                <p class="text-white/80 text-xs">Wins</p>   
+                            </div>
+                            <p class="text-white/80 text-xs">60%</p>
+                        </div>
+                        <div class="flex items-center justify-between mx-3">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-red-400"></div>
+                                    <p class="text-white/80 text-xs">Losses</p>   
+                                </div>
+                                <p class="text-white/80 text-xs">35%</p>
+                        </div>
+                        <div class="flex items-center justify-between mx-3">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-gray-400"></div>
+                                    <p class="text-white/80 text-xs">Draws</p>   
+                                </div>
+                                <p class="text-white/80 text-xs">5%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-5" id="openingStatsDiv">
+                    <div class="flex-1 flex h-45 bg-white/3 rounded-2xl flex-col gap-2">
+                        <h1 class="text-center text-white/90 mt-2">
+                            Openings With White
+                        </h1>
+                        <div class="mx-3 flex flex-col gap-1">
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Queen's Gambit</p> 
+                                <p class="text-xs text-white/80">60%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Italian</p> 
+                                <p class="text-xs text-white/80">15%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Scotch</p> 
+                                <p class="text-xs text-white/80">10%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">London</p> 
+                                <p class="text-xs text-white/80">8%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">King's Indian</p> 
+                                <p class="text-xs text-white/80">4%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">King's Gambit</p> 
+                                <p class="text-xs text-white/80">3%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex h-45 bg-white/3 rounded-2xl flex-col gap-2">
+                        <h1 class="text-center text-white/90 mt-2">
+                            Openings With Black
+                        </h1>
+                                                <div class="mx-3 flex flex-col gap-1">
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Karo Cann</p> 
+                                <p class="text-xs text-white/80">60%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Italian</p> 
+                                <p class="text-xs text-white/80">15%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Classical Sicillian</p> 
+                                <p class="text-xs text-white/80">10%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Sicillian Dragon</p> 
+                                <p class="text-xs text-white/80">8%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Reverse London</p> 
+                                <p class="text-xs text-white/80">4%</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <p class="text-xs text-white/80">Scandanavian</p> 
+                                <p class="text-xs text-white/80">3%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    
+<script src="player-viewer.js"></script>
+</body>
+</html>

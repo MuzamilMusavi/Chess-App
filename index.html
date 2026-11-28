@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Player Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#060709] mx-15 my-20">
+    <header class="z-100 flex gap-3 fixed top-0 left-0 right-0 bg-[hsl(0_0%_10%)] py-4 items-center justify-around text-[#9C9C9C].">
+        <a id="linkToDashboard" class="select-none cursor-pointer text-white/90 text-xl font-semibold hover:shadow-[0_0_45px_hsl(270.74_91.01%_65.10%/0.50)] transition-all duration-300">Dashboard</a>
+        <div id="playerExplorer" class="text-white/80 relative text-xl font-semibold hover:shadow-[0_0_45px_hsl(270.74_91.01%_65.10%/0.50)] transition-all duration-300 select-none cursor-pointer">Explore Other Players</div>
+    </header>
+    <main class="flex flex-col gap-10">
+        <div class="grid grid-cols-[auto_1fr] rounded-2xl bg-linear-to-br from-purple-500/20 via-white/3 to-blue-500/20  items-center p-8 gap-10 ">
+            <img class="w-35 h-35 rounded-full hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300" draggable="false" id="profilePictureDisplay" src="" alt="profile-pic">
+            <div class="flex flex-col gap-6">
+                <div class="flex gap-2 items-center">
+                    <h1 class="text-4xl text-[rgba(255,255,255,0.90)]" id="usernameDisplay"></h1>
+                    <p class="text-2xl" id="countryDisplay"></p>
+                </div>  
+
+                <div class="flex gap-5">
+                <div class="flex items-center gap-1">
+                    <img class="h-4 w-4" src="Assets/joinedDateIcon.svg" alt="">
+                    <p class="text-[#9C9C9C]" id="joinedDateDisplay"></p>
+                </div>
+                <div class="flex items-center gap-1">
+                    <img class="h-4 w-4" src="Assets/chess.comLinkIcon.svg" alt="">
+                    <a class="text-[#9C9C9C]" id="chesscomLinkDisplay" href="" target="_blank">Chess.com Profile</a>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-around">
+            <div class="w-45 h-40 rounded-2xl bg-linear-to-br from-purple-500/15 via-white/3 to-blue-500/15 flex flex-col items-center justify-center hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                <img class="w-12 h-12" draggable="false" src="Assets/rapid2.svg" alt="rapid">
+                    <p class="text-[#9C9C9C] text-2xl select-none">Rapid</p>
+                    <p class="text-3xl text-white/90 font-bold" id="rapidRatingDisplay"></p>
+            </div>
+            <div class="w-45 h-40 rounded-2xl bg-linear-to-br from-purple-500/15 via-white/3 to-blue-500/15 flex flex-col items-center justify-center hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                <img class="w-12 h-12" draggable="false" src="Assets/blitz2.svg" alt="blitz">
+                    <p class="text-[#9C9C9C] text-2xl select-none">Blitz</p>
+                    <p class="text-3xl text-white/90 font-bold" id="blitzRatingDisplay"></p>
+            </div>
+            <div class="w-45 h-40 rounded-2xl bg-linear-to-br from-purple-500/15 via-white/3 to-blue-500/15 flex flex-col items-center justify-center hover:shadow-[0_0_50px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300 ">
+                <img class="w-12 h-12" draggable="false" src="Assets/bullet2.svg" alt="bullet">
+                    <p class="text-[#9C9C9C] text-2xl select-none">Bullet</p>
+                    <p class="text-3xl text-white/90 font-bold" id="bulletRatingDisplay"></p>
+            </div>
+        </div>
+        <hr class="text-[#9C9C9C]">
+        <div class="flex gap-10 flex-wrap">
+            <div class="bg-white/3 h-220 rounded-2xl flex-1 flex flex-col gap-5 relative ">
+                <h1 class="text-3xl text-white/90 text-center mt-3 select-none">Recent Games</h1>
+                <div class="flex justify-around w-3/5 self-center">
+                    <button id="allGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30  rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_40px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">All</button>
+                    <button id="rapidGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30  rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">Rapid</button>
+                    <button id="blitzGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30 rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">Blitz</button>
+                    <button id="bulletGamesBtn" class="text-white/90 bg-linear-to-br from-purple-500/30 via-transparent to-blue-500/30  rounded-2xl px-4.5 py-2 text-sm hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.60)] transition-all duration-300">Bullet</button>
+                </div>
+                <div id="gamesDiv" class="flex flex-col gap-3">
+
+                </div>
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2" id="pagination">
+                    <button id="prevPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6 text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300"><</button>
+                    <button id="firstPageBtn" class=" numberPageBtns text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/15  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">1</button>
+                    <button id="secondPageBtn" class="numberPageBtns text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">2</button>
+                    <button id="thirdPageBtn" class="numberPageBtns text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">3</button>
+                    <button id="nextPageBtn" class="text-[#9C9C9C] font-light text-sm px-2 py-1 rounded-xl bg-white/6  text-center hover:shadow-[0_0_15px_hsl(270.74_91.01%_65.10%/0.30)] transition-all duration-300">></button>
+                </div>
+            </div>
+            <div class="flex flex-col gap-5 flex-1" id="analisisDiv">
+                <div class="w-full h-55 bg-white/3 flex flex-col justify-center rounded-2xl">
+                    <div class="relative flex justify-around items-center">
+                        <div class="flex gap-1 mt-3 ml-3 items-center">
+                            <img draggable="false" class="w-7.5 h-7.5" src="Assets/rapid2.svg" alt="">
+                            <h1 class="text-2xl text-[#9C9C9C] bg-clip-text select-none">Rapid</h1>
+                        </div>
+                        <div id="rapidDropdownBox" class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-xl hover:cursor-pointer hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                            <img class="w-6 h-6 select-none" draggable="false" src="Assets/calendar-month.svg" alt="calendar">
+                            <p id="rapidDropdownTitle" class="text-white/90 font-semibold select-none">90 Days</p>
+                        </div>
+                    </div>
+                    <div class="h-40 w-135">
+                        <canvas id="rapidChartDisplay"></canvas>
+                    </div>
+                    
+                </div>
+                <div class="w-full h-55 bg-white/3 flex flex-col justify-center rounded-2xl">
+                    <div class="relative flex justify-around items-center">
+                        <div class="flex gap-1 mt-3 ml-3 items-center">
+                            <img draggable="false" class="w-7.5 h-7.5" src="Assets/blitz2.svg" alt="">
+                            <h1 class="text-2xl text-[#9C9C9C] bg-clip-text select-none">Blitz</h1>
+                        </div>
+                        <div id="blitzDropdownBox" class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-xl hover:cursor-pointer hover:shadow-[0_0_30px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                            <img class="w-6 h-6 select-none" draggable="false" src="Assets/calendar-month.svg" alt="calendar">
+                            <p id="blitzDropdownTitle" class="text-white/90 font-semibold select-none">90 Days</p>
+                        </div>
+                    </div>
+                    <div class="h-40 w-135">
+                        <canvas id="blitzChartDisplay"></canvas>
+                    </div>
+                    
+                </div>
+                <div id="winRateDiv" class="flex gap-3">
+                    <div class="flex-1 min-w-0 h-60 bg-white/3 rounded-2xl flex-col justify-center items-center flex relative gap-3">
+                        <h1 class="text-white/90 text-center mt-2 text-lg  top-0">White & Black</h1>
+                        <div class="w-27 h-27 flex items-center justify-center overflow-visible relative">
+                            <div class="absolute">
+                                <p id="overallWinPercentBigDisplay" class="text-white/90 text-xl text-center font-semibold"></p>
+                                <p class="text-white/60 text-xs text-center ">Winrate</p>
+                            </div>
+                            
+                            <canvas id="overallWinRateChart"></canvas>
+                        </div>
+                        <div class="w-full flex flex-col gap-1">
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-green-500"></div>
+                                    <p class="text-white/80 text-xs">Wins</p>   
+                                </div>
+                                <p id="overallWinPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                    <div class="flex gap-2 items-center">
+                                        <div class="h-3 w-3 rounded-full bg-red-500"></div>
+                                        <p class="text-white/80 text-xs">Losses</p>   
+                                    </div>
+                                    <p id="overallLossPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                    <div class="flex gap-2 items-center">
+                                        <div class="h-3 w-3 rounded-full bg-gray-400"></div>
+                                        <p class="text-white/80 text-xs">Draws</p>   
+                                    </div>
+                                    <p id="overallDrawPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                        </div>
+                       
+                    </div>
+                    <div class="flex-1 min-w-0 h-60 bg-white/3 rounded-2xl flex-col justify-center items-center flex relative gap-3">
+                        <h1 class="text-white/90 text-center mt-2 text-lg  top-0">White </h1>
+                        <div class="w-27 h-27 flex items-center justify-center overflow-visible relative">
+                            <div class="absolute">
+                                <p id="whiteWinPercentBigDisplay" class="text-white/90 text-xl text-center font-semibold"></p>
+                                <p class="text-white/60 text-xs text-center ">Winrate</p>
+                            </div>
+                            
+                            <canvas id="whiteWinRateChart"></canvas>
+                        </div>
+                        <div class="w-full flex flex-col gap-1">
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-green-500"></div>
+                                    <p class="text-white/80 text-xs">Wins</p>   
+                                </div>
+                                <p id="whiteWinPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                    <div class="flex gap-2 items-center">
+                                        <div class="h-3 w-3 rounded-full bg-red-500"></div>
+                                        <p class="text-white/80 text-xs">Losses</p>   
+                                    </div>
+                                    <p id="whiteLossPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                    <div class="flex gap-2 items-center">
+                                        <div class="h-3 w-3 rounded-full bg-gray-400"></div>
+                                        <p class="text-white/80 text-xs">Draws</p>   
+                                    </div>
+                                    <p id="whiteDrawPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                        </div>
+                       
+                    </div>
+                    <div class="flex-1 min-w-0 h-60 bg-white/3 rounded-2xl flex-col justify-center items-center flex relative gap-3">
+                        <h1 class="text-white/90 text-center mt-2 text-lg  top-0">Black</h1>
+                        <div class="w-27 h-27 flex items-center justify-center overflow-visible relative">
+                            <div class="absolute">
+                                <p id="blackWinPercentBigDisplay" class="text-white/90 text-xl text-center font-semibold"></p>
+                                <p class="text-white/60 text-xs text-center ">Winrate</p>
+                            </div>
+                            
+                            <canvas id="blackWinRateChart"></canvas>
+                        </div>
+                        <div class="w-full flex flex-col gap-1">
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                <div class="flex gap-2 items-center">
+                                    <div class="h-3 w-3 rounded-full bg-green-500"></div>
+                                    <p class="text-white/80 text-xs">Wins</p>   
+                                </div>
+                                <p id="blackWinPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                    <div class="flex gap-2 items-center">
+                                        <div class="h-3 w-3 rounded-full bg-red-500"></div>
+                                        <p class="text-white/80 text-xs">Losses</p>   
+                                    </div>
+                                    <p id="blackLossPercentDisplay" class="text-white/80 text-xs"></p>
+                            </div>
+                            <div class="flex items-center justify-between mx-3 w-4/5">
+                                    <div class="flex gap-2 items-center">
+                                        <div class="h-3 w-3 rounded-full bg-gray-400"></div>
+                                        <p class="text-white/80 text-xs">Draws</p>   
+                                    </div>
+                                    <p id="blackDrawPercentDisplay" class="text-white/80 text-xs">  </p>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="src/player-viewer.js"></script>
+</body>
+</html>

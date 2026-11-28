@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+#notationList::-webkit-scrollbar {
+width: 10px ;
+}
+#notationList::-webkit-scrollbar-track {
+background: hsl(0, 0%, 10%) ;
+}
+#notationList::-webkit-scrollbar-thumb {
+    background: hsl(0, 0%, 20%) ;
+    border-radius: 20px;
+}
+#notationList::-webkit-scrollbar-thumb:hover {
+background: hsl(0, 0%, 25%) ;
+}
+#pawnUser img:not(:first-child) {
+    margin-left: -20px;
+}
+#bishopUser img:not(:first-child) {
+    margin-left: -20px;
+}
+#knightUser img:not(:first-child) {
+    margin-left: -20px;
+}
+#rookUser img:not(:first-child) {
+    margin-left: -20px;
+}
+#queenUser img:not(:first-child) {
+    margin-left: -20px;
+}
+#pawnOpponent img:not(:first-child) {
+    margin-left: -20px;
+}
+#bishopOpponent img:not(:first-child) {
+    margin-left: -20px;
+}
+#knightOpponent img:not(:first-child) {
+    margin-left: -20px;
+}
+#rookOpponent img:not(:first-child) {
+    margin-left: -20px;
+}
+#queenOpponent img:not(:first-child) {
+    margin-left: -20px;
+}
+@theme{
+    --animate-fade-in: fade-in 0.2s ease-in;
+    @keyframes fade-in {
+        0%{
+            opacity: 0;
+        }
+        100%{
+            opacity: 1;
+        }
+    }
+}
+@theme{
+    --animate-fade-out: fade-out 0.2s ease-in;
+    @keyframes fade-out {
+        0%{
+            opacity: 1;
+        }
+        100%{
+            opacity: 0;
+        }
+    }
+}

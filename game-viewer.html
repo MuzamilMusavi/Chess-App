@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#060709] mx-15 my-20">
+    <header class="z-100 flex gap-3 fixed top-0 left-0 right-0 bg-[hsl(0_0%_10%)] py-4 items-center justify-around text-[#9C9C9C].">
+        <a href='index.html' class="select-none cursor-pointer text-white/90 text-xl font-semibold hover:shadow-[0_0_45px_hsl(270.74_91.01%_65.10%/0.50)] transition-all duration-300">Dashboard</a>
+        <div id="playerExplorer" class="text-white/80 relative text-xl font-semibold hover:shadow-[0_0_45px_hsl(270.74_91.01%_65.10%/0.50)] transition-all duration-300 select-none cursor-pointer">Explore Other Players</div>
+    </header>
+    <main class="text-white/90 flex gap-3 flex-wrap">
+        <div id="playersInfo" class="flex-1 flex flex-col justify-between items-center ">
+            <div class="flex flex-col items-center gap-5">
+                <div class="flex flex-col items-center justify-center">
+                    <div class="relative" id="opponentProfileDiv">
+                        <img class="h-25 w-25 rounded-2xl select-none cursor-pointer relative" draggable="false" id="opponentProfile" src="Assets/chesscom-pawn.svg" alt="">
+                    </div>
+                    
+                    <div class="flex gap-1 text-center">
+                        <p class="font-semibold text-xl  cursor-pointer relative" id="opponentUsername">
+                        </p>
+                        <p class="text-2xl select-none" id="opponentFlag"></p>
+                    </div>
+                    <div class="w-full flex items-center justify-center" id="userLostPieces">
+                        <div id="pawnUser" class="flex">
+
+                        </div>
+                        <div id="bishopUser" class="flex">
+
+                        </div>
+                        <div id="knightUser" class="flex">
+
+                        </div>
+                        <div id="rookUser" class="flex">
+                            
+                        </div>
+                        <div id="queenUser" class="flex">
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-3xl w-28 h-13 bg-white/10 flex items-center justify-center tracking-wider rounded-lg" id="opponentTime">
+
+                </p>
+            </div>
+            <div class="flex flex-col items-center gap-5 mt-20">
+                <div class="text-3xl w-28 h-13 bg-white/10 flex items-center justify-center  tracking-wider rounded-lg" id="userTime">
+
+                </div>
+                <div class="flex flex-col items-center">
+                    <div id="userProfileDiv" class="relative">
+                        <img class="h-25 w-25 rounded-2xl select-none  cursor-pointer" draggable="false" id="userProfile" src="Assets/chesscom-pawn.svg" alt="">
+                    </div>
+                    <div class="flex gap-1 text-center">
+                        <p class="font-semibold text-xl cursor-pointer relative" id="userUsername"></p>
+                        <p class="text-2xl select-none" id="userFlag"></p>
+                    </div>
+                    <div class="w-full flex items-center justify-center" id="opponentLostPieces">
+                        <div id="pawnOpponent" class="flex">
+
+                        </div>
+                        <div id="bishopOpponent" class="flex">
+
+                        </div>
+                        <div id="knightOpponent" class="flex">
+
+                        </div>
+                        <div id="rookOpponent" class="flex">
+                            
+                        </div>
+                        <div id="queenOpponent" class="flex">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+                
+                
+                
+            </div>
+        </div>
+        <div class="flex flex-col">
+            <div class="flex-4 justify-center items-center flex gap-1">
+            <div id="rankNotationsDiv" class="flex-col-reverse flex justify-around h-full text-[#9C9C9C] font-semibold text-lg select-none">
+
+            </div>
+            <div id="chessBoard" class="grid grid-cols-8 grid-rows-8">
+
+            </div>
+            </div>
+            <div id="fileNotationsDiv" class=" flex self-end justify-around h-full w-130 text-[#9C9C9C] font-semibold text-lg select-none">
+
+            </div>
+        </div>
+        
+        <div id="gameInfoAndControl" class="flex-2 bg-white/5 rounded-2xl flex flex-col ">
+            <p id="openingDisplay" class="font-semibold text-center py-2">
+            </p>
+            <hr class="border-[#9C9C9C] mb-2">
+            
+            <div id="notationList" class="min-h-50 max-h-110 overflow-auto">
+                
+            </div>
+            <div id="controlBtns" class="flex justify-around items-center mt-auto mb-2">
+                <button id="goToStartBtn" class="text-2xl bg-linear-to-b from-white/13 via-white/10 to-white/5 w-15 h-10 rounded-xl hover:shadow-[0_0_25px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                    &#9198;&#xFE0E;
+                </button>
+                <button id="goPreviousBtn" class="flex justify-center align-center items-center  text-2xl bg-linear-to-b from-white/13 via-white/10 to-white/5 w-15 h-10 rounded-xl hover:shadow-[0_0_25px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                    &#10094;&#xFE0E;                    
+                </button>
+                <button id="autoplayBtn" class="text-2xl bg-linear-to-b from-white/13 via-white/10 to-white/5 w-15 h-10 rounded-xl hover:shadow-[0_0_25px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                    &#9654;&#xFE0E;
+                </button>
+                <button id="goNextBtn" class="text-2xl bg-linear-to-b from-white/13 via-white/10 to-white/5 w-15 h-10 rounded-xl hover:shadow-[0_0_25px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                    &#10095;&#xFE0E;                   
+                </button>
+                <button id="goToEndBtn" class="text-2xl bg-linear-to-b from-white/13 via-white/10 to-white/5 w-15 h-10 rounded-xl hover:shadow-[0_0_25px_hsl(270.74_91.01%_65.10%/0.40)] transition-all duration-300">
+                    &#9197;&#xFE0E;                   
+                </button>
+            </div>
+            
+        </div>
+    </main>
+    <script type="module" src="src/game_viewer.js"></script>
+</body>
+</html>
